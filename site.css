@@ -42,7 +42,7 @@ a { color: var(--terracota); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
 
-/* Barra de topo (fixa só nos ecrãs largos: no telemóvel, com as 4 línguas, ocupava muito) */
+/* Barra de topo (fixa só nos ecrãs largos) */
 .barra {
   position: relative; z-index: 10;
   display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
@@ -52,9 +52,6 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
   border-bottom: 1px solid var(--linha);
 }
 .marca { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; color: var(--texto); text-decoration: none; margin-right: auto; }
-.seletor { display: flex; flex-wrap: wrap; gap: 4px; font-size: 15px; }
-.seletor a, .seletor span { padding: 4px 8px; border-radius: 999px; text-decoration: none; }
-.seletor span[aria-current] { background: var(--fundo-alt); font-weight: 700; }
 
 /* Botão da App Store */
 .loja {
