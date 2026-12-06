@@ -1,0 +1,165 @@
+/* Metodico — site de promoção. Sem dependências externas. */
+:root {
+  --terracota: #A4553A;
+  --terracota-escuro: #8A4630;
+  --verde: #4F8A6B;
+  --fundo: #FBF7F2;
+  --fundo-alt: #F3ECE3;
+  --texto: #2B2420;
+  --texto-suave: #6B5F57;
+  --cartao: #FFFFFF;
+  --linha: #E6DBCF;
+  --raio: 18px;
+  --largura: 1080px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --terracota: #D9805F;
+    --terracota-escuro: #E8957A;
+    --verde: #7DBB98;
+    --fundo: #1B1715;
+    --fundo-alt: #241F1C;
+    --texto: #F2EAE3;
+    --texto-suave: #B8AA9F;
+    --cartao: #2A2420;
+    --linha: #3A322D;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--texto);
+  background: var(--fundo);
+}
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--terracota); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--verde); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
+
+/* Barra de topo (fixa só nos ecrãs largos: no telemóvel, com as 4 línguas, ocupava muito) */
+.barra {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--fundo) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--linha);
+}
+.marca { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 20px; color: var(--texto); text-decoration: none; margin-right: auto; }
+.seletor { display: flex; flex-wrap: wrap; gap: 4px; font-size: 15px; }
+.seletor a, .seletor span { padding: 4px 8px; border-radius: 999px; text-decoration: none; }
+.seletor span[aria-current] { background: var(--fundo-alt); font-weight: 700; }
+
+/* Botão da App Store */
+.loja {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px; border-radius: 999px;
+  background: var(--texto); color: var(--fundo);
+  font-weight: 700; text-decoration: none;
+}
+.loja:hover { background: var(--terracota-escuro); color: #fff; }
+.maca::before { content: "\F8FF"; font-size: 1.2em; }
+.loja.breve { background: var(--fundo-alt); color: var(--texto-suave); border: 1px dashed var(--linha); }
+.loja.pequeno { padding: 6px 14px; font-size: 15px; }
+.barra .loja.pequeno { display: none; }
+
+/* Topo */
+main > section { padding: 56px 20px; }
+.topo {
+  max-width: var(--largura); margin: 0 auto;
+  display: grid; gap: 32px; align-items: center;
+}
+.topo h1 { font-size: clamp(34px, 7vw, 56px); color: var(--terracota); }
+.subtitulo { font-size: 20px; color: var(--texto-suave); margin: 0 0 24px; }
+.nota { font-size: 15px; color: var(--texto-suave); margin-top: 12px; }
+
+/* Telemóvel */
+.telefone {
+  position: relative;
+  width: min(300px, 78vw); margin: 0 auto;
+  border-radius: 44px; padding: 10px;
+  background: #111; box-shadow: 0 20px 50px rgba(0,0,0,.18);
+}
+.telefone img, .telefone video { border-radius: 34px; width: 100%; aspect-ratio: 402 / 874; object-fit: cover; background: var(--fundo-alt); }
+.tocar {
+  position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+  padding: 10px 18px; border: 0; border-radius: 999px;
+  background: var(--terracota); color: #fff; font: inherit; font-weight: 700; cursor: pointer;
+}
+
+/* Benefícios */
+.beneficios {
+  max-width: var(--largura); margin: 0 auto;
+  display: grid; gap: 16px;
+}
+.beneficio { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 24px; }
+.beneficio h2 { font-size: 22px; color: var(--verde); }
+.beneficio p { margin: 0; color: var(--texto-suave); }
+
+/* Como funciona */
+.funciona { background: var(--fundo-alt); }
+.seccao { text-align: center; font-size: clamp(28px, 5vw, 40px); margin-bottom: 40px; }
+.faixa {
+  max-width: var(--largura); margin: 0 auto 64px;
+  display: grid; gap: 24px; align-items: center;
+}
+.faixa:last-child { margin-bottom: 0; }
+.numero { font-size: 15px; font-weight: 700; color: var(--terracota); margin: 0 0 6px; }
+.numero::before { content: "0"; }
+.faixa h3 { font-size: 26px; }
+.faixa-texto p:last-child { color: var(--texto-suave); margin: 0; }
+
+/* Preço */
+.preco { max-width: var(--largura); margin: 0 auto; }
+.cartoes { display: grid; gap: 16px; }
+.cartao {
+  background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio);
+  padding: 24px; text-align: center; display: flex; flex-direction: column; gap: 6px;
+}
+.cartao strong { font-size: 28px; color: var(--terracota); }
+.cartao span { color: var(--texto-suave); }
+
+/* Privacidade e fim */
+.privacidade { max-width: 720px; margin: 0 auto; text-align: center; }
+.privacidade h2 { color: var(--verde); }
+.privacidade p { color: var(--texto-suave); }
+.fim { text-align: center; padding-bottom: 72px; }
+
+/* Rodapé */
+.rodape { border-top: 1px solid var(--linha); padding: 24px 20px 40px; text-align: center; font-size: 15px; color: var(--texto-suave); }
+.rodape p { margin: 6px 0; }
+.linguas-rodape a, .linguas-rodape span { margin: 0 6px; }
+.linguas-rodape span[aria-current] { font-weight: 700; }
+
+/* Páginas legais */
+.texto-legal { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+.texto-legal h1 { color: var(--terracota); font-size: clamp(28px, 5vw, 40px); }
+.texto-legal h2 { font-size: 22px; margin-top: 1.6em; color: var(--verde); }
+.texto-legal .meta { color: var(--texto-suave); font-size: 15px; }
+.texto-legal li { margin-bottom: .5em; }
+
+/* Página de raiz (só visível sem JavaScript) */
+.raiz main { max-width: 420px; margin: 15vh auto; padding: 0 20px; text-align: center; }
+.raiz .linguas { list-style: none; padding: 0; display: grid; gap: 10px; }
+.raiz .linguas a { display: block; padding: 12px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--cartao); text-decoration: none; font-weight: 700; }
+
+/* Ecrãs largos */
+@media (min-width: 760px) {
+  .barra { position: sticky; top: 0; }
+  .barra .loja.pequeno { display: inline-flex; }
+  .topo { grid-template-columns: 1.2fr 1fr; padding-top: 72px; }
+  .beneficios { grid-template-columns: repeat(3, 1fr); }
+  .faixa { grid-template-columns: 1fr 1fr; gap: 56px; }
+  .faixa.inversa .telefone { order: 2; }
+  .cartoes { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
