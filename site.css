@@ -66,6 +66,13 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; }
 .loja.pequeno { padding: 6px 14px; font-size: 15px; }
 .barra .loja.pequeno { display: none; }
 
+/* Duas lojas: cada aparelho vê a sua, o computador vê as duas */
+.lojas { display: flex; flex-wrap: wrap; gap: 12px; }
+.fim .lojas { justify-content: center; }
+.triangulo { width: 0; height: 0; border-left: 14px solid currentColor; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.pequeno .triangulo { border-left-width: 11px; border-top-width: 7px; border-bottom-width: 7px; }
+html[data-aparelho="android"] [data-loja="ios"], html[data-aparelho="ios"] [data-loja="android"] { display: none !important; }
+
 /* Topo */
 main > section { padding: 56px 20px; }
 .topo {
@@ -102,6 +109,7 @@ main > section { padding: 56px 20px; }
 /* Como funciona */
 .funciona { background: var(--fundo-alt); }
 .seccao { text-align: center; font-size: clamp(28px, 5vw, 40px); margin-bottom: 40px; }
+.nota-videos { text-align: center; color: var(--texto-suave); margin: -24px 0 40px; }
 .faixa {
   max-width: var(--largura); margin: 0 auto 64px;
   display: grid; gap: 24px; align-items: center;
